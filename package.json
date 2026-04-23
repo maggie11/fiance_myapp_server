@@ -1,0 +1,22 @@
+{
+  "name": "tencent-scf-ts",
+  "version": "1.0.0",
+  "description": "TypeScript scaffold for Tencent Cloud SCF",
+  "main": "dist/index.js",
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "build": "npm run type-check && esbuild src/index.ts --bundle --platform=node --target=node18 --outfile=dist/index.js --minify",
+    "watch": "esbuild src/index.ts --bundle --platform=node --target=node18 --outfile=dist/index.js --watch",
+    "deploy": "npm run build && sls deploy",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.0",
+    "esbuild": "^0.27.4",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@cloudbase/node-sdk": "^3.18.1",
+    "md5": "^2.3.0"
+  }
+}
