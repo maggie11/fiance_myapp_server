@@ -40,6 +40,17 @@ export class ProjectApi {
     @CheckAuth()
     @Log()
     async deleteProject(context: any, params: { _id: string }) {
+        const { _id } = params
+        const search = {
+            projectId: _id,
+            deleteStatus: 0
+        }
+        const cost = await costCount(search)
+        const income = await incomeCount(search)
+        const pettyCash = await pettyCashCount(search)
+        if(cost > 0 || income > 0 || pettyCash > 0) {
+            return res.error({ code: 0, message: '该项目还存在绑定的流程' })
+        }
         const result = await projectService.deleteProject(context, params)
         return res.success(result)
     }
@@ -55,7 +66,8 @@ export class ProjectApi {
         }
         const search = {
             status: { $in: [0, 1, 3] }, 
-            projectId: _id 
+            projectId: _id,
+            deleteStatus: 0
         }
         const cost = await costCount(search)
         const income = await incomeCount(search)

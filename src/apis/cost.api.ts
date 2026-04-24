@@ -55,7 +55,7 @@ export class CostApi {
         if(cost.userId !== context.user._id) {
             return res.error({ code: 0, message: '非法操作' })
         }
-        if(!(cost.type === 1 && cost?.attachment?.length > 0)) {
+        if(cost.type === 1 && !(cost?.attachment?.length > 0)) {
             return res.error({ code: 0, message: '未上传附件' })
         }
         const result = await costService.submitCost(context, params)
