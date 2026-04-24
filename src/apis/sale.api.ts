@@ -1,0 +1,79 @@
+import { SaleService } from "../services/sale.service";
+import { ICreateSaleParams, ISaleListParams, IUpdateSaleParams } from "../types/sale.type";
+import res from '../config/response'
+import { InjectUserInfo } from "../decorators/InjectUserInfo";
+import { CheckAuth } from "../decorators/CheckAuth";
+import { Log } from "../decorators/Log";
+import { find } from "../models/sale.model";
+
+const saleService = new SaleService()
+
+export class SaleApi {
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async createSale(context: any, params: ICreateSaleParams) {
+        const result = await saleService.createSale(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async updateSale(context: any, params: IUpdateSaleParams) {
+        const result = await saleService.updateSale(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    async mySaleList(context: any, params: ISaleListParams) {
+        const result = await saleService.mySaleList(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth('allSaleList')
+    async saleList(context: any, params: ISaleListParams) {
+        const result = await saleService.saleList(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async confirmSale(context: any, params: { _id: string }) {
+        const { _id } = params
+        const sale = await find({ _id })
+        if(sale?.userId !== context.user._id) {
+            return res.error({ code: 0, message: '非法操作' })
+        }
+        const result = await saleService.confirmSale(context, _id)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async completeSale(context: any, params: { _id: string }) {
+        const { _id } = params
+        const sale = await find({ _id })
+        if(sale?.userId !== context.user._id) {
+            return res.error({ code: 0, message: '非法操作' })
+        }
+        const result = await saleService.completeSale(context, _id)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async loseSale(context: any, params: { _id: string }) {
+        const { _id } = params
+        const sale = await find({ _id })
+        if(sale?.userId !== context.user._id) {
+            return res.error({ code: 0, message: '非法操作' })
+        }
+        const result = await saleService.loseSale(context, _id)
+        return res.success(result)
+    }
+}
