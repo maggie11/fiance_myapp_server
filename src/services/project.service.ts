@@ -77,7 +77,7 @@ export class ProjectService {
         const { _id } = params
         const costValue = await costSum({
             projectId: _id,
-            type: { $in: [1, 2, 4] },
+            type: _.neq(3),
             status: 2
         })
         const incomeValue = await incomeSum({

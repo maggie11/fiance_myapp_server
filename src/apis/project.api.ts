@@ -8,6 +8,7 @@ import { count as costCount, sum as costSum } from '../models/cost.model';
 import { count as incomeCount, sum as incomeSum } from "../models/income.model";
 import { count as pettyCashCount } from "../models/pettyCash.model";
 import { round } from "../config/utils";
+import { _ } from '../config/db'
 
 const projectService = new ProjectService()
 
@@ -76,7 +77,7 @@ export class ProjectApi {
         }
         const costAmount = await costSum({ 
             projectId: _id,
-            type: { $in: [1, 2, 4] },
+            type: _.neq(3),
             status: 2 
         })
         const incomeAmount = await incomeSum({

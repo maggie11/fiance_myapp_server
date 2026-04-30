@@ -1,8 +1,8 @@
 export interface ICost {
     _id?: string;
     name?: string
-    // 类型 1 对公 2 对私 3 提成 4 其他
-    type?: 1 | 2 | 3 | 4;
+    // 类型 1 对公 2 对私 3 提成 4 其他 5 发票税点 6 高开
+    type?: 1 | 2 | 3 | 4 | 5 | 6;
     // 打款单位
     sendCompany?: string;
     // 汇款名称
@@ -15,6 +15,10 @@ export interface ICost {
     company?: string;
     // 付款金额
     truePay?: number;
+    // 税点
+    taxPercent?: number;
+    // 内容
+    content?: string;
     // 备注
     remark?: string;
     // 附件
@@ -42,7 +46,7 @@ export interface ICost {
 
 export interface ICreateCostParams {
     name: string;
-    type: 1 | 2 | 3 | 4;
+    type: 1 | 2 | 3 | 4 | 5 | 6;
     sendCompany?: string;
     receiveName?: string;
     receiveNo?: string;
@@ -52,12 +56,14 @@ export interface ICreateCostParams {
     deposit?: string;
     attachment?: any;
     projectId: string;
+    taxPercent?: number;
+    content?: string;
 }
 
 export interface IUpdateCostParams {
     _id: string;
     name: string;
-    type: 1 | 2 | 3 | 4;
+    type: 1 | 2 | 3 | 4 | 5 | 6;
     sendCompany?: string;
     receiveName?: string;
     receiveNo?: string;
@@ -67,6 +73,8 @@ export interface IUpdateCostParams {
     deposit?: string;
     attachment?: any;
     projectId: string;
+    taxPercent?: number;
+    content?: string;
 }
 
 export interface ICostListParams {
@@ -74,7 +82,7 @@ export interface ICostListParams {
     pageSize: number;
     projectId?: string;
     name?: string;
-    type?: 1 | 2 | 3 | 4;
+    type?: 1 | 2 | 3 | 4 | 5 | 6;
     status?: 0 | 1 | 2 | 3;
     company?: string;
     trueName?: string; 
