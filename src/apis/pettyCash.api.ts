@@ -27,7 +27,7 @@ export class PettyCashApi {
             return res.error({ code: 0, message: '非法操作' })
         }
         const pettyCash = await pettyCashSum({ projectId, type: 1 })
-        const cost = await costSum({ projectId, type: { _.neq(3) } })
+        const cost = await costSum({ projectId, type: _.neq(3) })
         if(type === 1 && pettyCash + amount > cost) {
             return res.error({ code: 0, message: '备用金总额不能大于成本' })
         } 
