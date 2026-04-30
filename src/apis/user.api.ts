@@ -70,4 +70,10 @@ export class UserApi {
         const result = await userService.updatePassword(context, params)
         return res.success(result)
     }
+
+    @InjectUserInfo()
+    async allUserList(context: any) {
+        const result = await userService.allUserList()
+        return res.success(result)
+    }
 }

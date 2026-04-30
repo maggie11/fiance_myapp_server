@@ -1,4 +1,4 @@
-import { find, create, update, list } from '../models/user.model'
+import { find, create, update, list, allList } from '../models/user.model'
 import { ICreateUserParams, ILoginParams, ISwitchUserParams, IUpdateUserParams, IUserListParams, IUpdatePasswordParams } from '../types/user.type'
 import { generateAccessToken } from './auth.service'
 import res from '../config/response'
@@ -111,5 +111,9 @@ export class UserService {
     async updatePassword(context: any, params: IUpdatePasswordParams) {
         const { password } = params
         return await update(context.user._id, { password: md5(password) })
+    }
+
+    async allUserList() {
+        return await allList({})
     }
 }

@@ -19,6 +19,8 @@ export interface IProject {
     activityDate?: number;
     // 项目经理
     userId?: string;
+    // 相关人员
+    relateUserIds?: string[];
     // 人数
     scale?: number;
     // 备注
@@ -50,6 +52,7 @@ export interface ICreateProjectParams {
     activityDate?: number;
     settlement?: string;
     remark?: string;
+    relateUserIds?: string[];
 }
 
 export interface IUpdateProjectParams {
@@ -60,6 +63,7 @@ export interface IUpdateProjectParams {
     activityDate?: number;
     settlement?: string;
     remark?: string;
+    relateUserIds?: string[];
 }
 
 export interface IProjectListParams {

@@ -60,7 +60,18 @@ export const list = async (current: number, pageSize: number, search: any) => {
 
 export const allList = async (where: any) => {
     const result = await db.collection('user')
-    .where(where)
+    .where({
+        ...where,
+        deleteStatus: 0
+    })
+    .field({
+        username: true,
+        roleId: true,
+        trueName: true,
+        status: true,
+        createTime: true,
+        percent: true
+    })
     .get()
     return result?.data
 }

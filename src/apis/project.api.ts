@@ -7,7 +7,6 @@ import { CheckAuth } from "../decorators/CheckAuth";
 import { count as costCount, sum as costSum } from '../models/cost.model';
 import { count as incomeCount, sum as incomeSum } from "../models/income.model";
 import { count as pettyCashCount } from "../models/pettyCash.model";
-import { update } from '../models/project.model'
 import { round } from "../config/utils";
 
 const projectService = new ProjectService()
