@@ -7,8 +7,8 @@ import { CheckAuth } from "../decorators/CheckAuth";
 import { count as costCount, sum as costSum } from '../models/cost.model';
 import { count as incomeCount, sum as incomeSum } from "../models/income.model";
 import { count as pettyCashCount } from "../models/pettyCash.model";
-import { update } from '../models/project.model'
 import { round } from "../config/utils";
+import { _ } from '../config/db'
 
 const projectService = new ProjectService()
 
@@ -40,6 +40,17 @@ export class ProjectApi {
     @CheckAuth()
     @Log()
     async deleteProject(context: any, params: { _id: string }) {
+        const { _id } = params
+        const search = {
+            projectId: _id,
+            deleteStatus: 0
+        }
+        const cost = await costCount(search)
+        const income = await incomeCount(search)
+        const pettyCash = await pettyCashCount(search)
+        if(cost > 0 || income > 0 || pettyCash > 0) {
+            return res.error({ code: 0, message: '该项目还存在绑定的流程' })
+        }
         const result = await projectService.deleteProject(context, params)
         return res.success(result)
     }
@@ -55,7 +66,8 @@ export class ProjectApi {
         }
         const search = {
             status: { $in: [0, 1, 3] }, 
-            projectId: _id 
+            projectId: _id,
+            deleteStatus: 0
         }
         const cost = await costCount(search)
         const income = await incomeCount(search)
@@ -65,7 +77,7 @@ export class ProjectApi {
         }
         const costAmount = await costSum({ 
             projectId: _id,
-            type: { $in: [1, 2, 4] },
+            type: _.neq(3),
             status: 2 
         })
         const incomeAmount = await incomeSum({

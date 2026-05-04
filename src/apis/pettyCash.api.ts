@@ -8,6 +8,7 @@ import { ICheckPettyCashParams, ICreatePettyCashParams, IPettyCashListParams, IS
 import { CheckAuth } from '../decorators/CheckAuth'
 import { sum as pettyCashSum } from '../models/pettyCash.model'
 import { sum as costSum } from '../models/cost.model'
+import { _ } from '../config/db'
 
 const pettyCashService = new PettyCashService()
 const projectService = new ProjectService()
@@ -26,7 +27,7 @@ export class PettyCashApi {
             return res.error({ code: 0, message: '非法操作' })
         }
         const pettyCash = await pettyCashSum({ projectId, type: 1 })
-        const cost = await costSum({ projectId, type: { $in: [1, 2, 4] } })
+        const cost = await costSum({ projectId, type: _.neq(3) })
         if(type === 1 && pettyCash + amount > cost) {
             return res.error({ code: 0, message: '备用金总额不能大于成本' })
         } 

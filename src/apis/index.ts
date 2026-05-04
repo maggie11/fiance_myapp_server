@@ -75,6 +75,7 @@ export default {
     switchUser: user.switchUser,
     resetPassword: user.resetPassword,
     updatePassword: user.updatePassword,
+    allUserList: user.allUserList,
 
     // 角色管理
     createRole: role.createRole,

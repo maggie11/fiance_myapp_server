@@ -3,7 +3,7 @@ import { find as findUser } from '../models/user.model'
 import { ICreateProjectParams, IUpdateProjectParams, IProjectListParams, ISubmitContractDocParams, ISubmitSettlementDocParams } from '../types/project.type'
 import { sum as costSum } from '../models/cost.model'
 import { sum as incomeSum } from '../models/income.model'
-import { RegExp } from '../config/db'
+import { RegExp, _ } from '../config/db'
 import { round } from '../config/utils'
 
 export class ProjectService {
@@ -56,7 +56,10 @@ export class ProjectService {
             status: status ? +status : undefined,
             isReturn: isReturn ? +isReturn : undefined,
             isSend: isSend ? +isSend : undefined,
-            userId: context.user._id
+            $or: [
+                { userId: context.user._id },
+                { relateUserIds: context.user._id }
+            ],
         })
     }
 
@@ -74,7 +77,7 @@ export class ProjectService {
         const { _id } = params
         const costValue = await costSum({
             projectId: _id,
-            type: { $in: [1, 2, 4] },
+            type: _.neq(3),
             status: 2
         })
         const incomeValue = await incomeSum({
