@@ -1,7 +1,7 @@
-import { ICreateSaleParams, ISaleListParams, IUpdateSaleParams } from '../types/sale.type';
-import { create, update, list, find } from '../models/sale.model'
+import { ICreateSaleParams, ISaleListParams, ISaleStatisticsParams, IUpdateSaleParams } from '../types/sale.type';
+import { create, update, list, count, sum } from '../models/sale.model'
 import { allList as allUserList } from '../models/user.model'
-import { RegExp } from '../config/db'
+import { RegExp, _ } from '../config/db'
 
 export class SaleService {
     async createSale(context: any, params: ICreateSaleParams) {
@@ -26,7 +26,7 @@ export class SaleService {
         return await list(current, pageSize, {
             ...search,
             name: name ? new RegExp({ regexp: name, options: 'i' }) : undefined,
-            customName: customName ? new RegExp({ regexp: name, options: 'i' }) : undefined,
+            customName: customName ? new RegExp({ regexp: customName, options: 'i' }) : undefined,
             status: status ? +status : undefined,
             type: type ? +type : undefined,
             level: level ? +level : undefined
@@ -43,7 +43,7 @@ export class SaleService {
         return await list(current, pageSize, {
             ...search,
             name: name ? new RegExp({ regexp: name, options: 'i' }) : undefined,
-            customName: customName ? new RegExp({ regexp: name, options: 'i' }) : undefined,
+            customName: customName ? new RegExp({ regexp: customName, options: 'i' }) : undefined,
             status: status ? +status : undefined,
             type: type ? +type : undefined,
             level: level ? +level : undefined,
@@ -61,5 +61,45 @@ export class SaleService {
 
     async loseSale(context: any, _id: string) {
         return await update({ _id, status: { $in: [0, 1] } }, { status: 3 })
+    }
+
+    async saleStatistics(context: any, params: ISaleStatisticsParams) {
+        const { startDate, endDate } = params
+        const where = {
+            crateTime: _.gte(startDate).and(_.lte(endDate))
+        }
+        const total = await count({
+            ...where,
+        })
+        const confirm = await count({
+            ...where,
+            type: 1
+        })
+        const complete = await count({
+            ...where,
+            type: 2
+        })
+        const lose = await count({
+            ...where,
+            type: 3
+        })
+        const amount = await sum({
+            ...where,
+            type: { $in: [1, 2, 3] }
+        }, null, '$amount')
+        return {
+            total,
+            confirm,
+            complete,
+            lose,
+            amount
+        }
+    }
+
+    async userSaleStatistics(context: any, params: ISaleStatisticsParams) {
+        const { startDate, endDate } = params
+        const where = {
+            crateTime: _.gte(startDate).and(_.lte(endDate))
+        }
     }
 }

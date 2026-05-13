@@ -1,5 +1,5 @@
 import { SaleService } from "../services/sale.service";
-import { ICreateSaleParams, ISaleListParams, IUpdateSaleParams } from "../types/sale.type";
+import { ICreateSaleParams, ISaleListParams, ISaleStatisticsParams, IUpdateSaleParams } from "../types/sale.type";
 import res from '../config/response'
 import { InjectUserInfo } from "../decorators/InjectUserInfo";
 import { CheckAuth } from "../decorators/CheckAuth";
@@ -74,6 +74,20 @@ export class SaleApi {
             return res.error({ code: 0, message: '非法操作' })
         }
         const result = await saleService.loseSale(context, _id)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth('totalStatistics')
+    async saleStatistics(context: any, params: ISaleStatisticsParams) {
+        const result = await saleService.saleStatistics(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth('totalStatistics')
+    async userSaleStatistics(context: any, params: ISaleStatisticsParams) {
+        const result = await saleService.
         return res.success(result)
     }
 }

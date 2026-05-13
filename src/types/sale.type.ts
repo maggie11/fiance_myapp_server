@@ -54,3 +54,8 @@ export interface ISaleListParams {
     level?: 0 | 1 | 2;
     status?: 0 | 1 | 2 | 3;
 }
+
+export interface ISaleStatisticsParams {
+    startDate: number;
+    endDate: number
+}

@@ -61,3 +61,28 @@ export const list = async (current: number, pageSize: number, search: any) => {
         data: listResult?.data
     }
 }
+
+export const sum = async (search: any, field: any, groupBy?: string) => {
+    const result = await db.collection('sale')
+    .aggregate()
+    .match({
+        ...search,
+        deleteStatus: 0,
+    })
+    .group({
+        _id: groupBy || '$userId',
+        total: _.aggregate.sum(field),
+    })
+    .end()
+    return result?.data?.[0]?.total || 0
+}
+
+export  const count = async (search: any) => {
+    const count = await db.collection('sale')
+    .where({
+        ...search,
+        deleteStatus: 0,
+    })
+    .count()
+    return count?.total
+}
