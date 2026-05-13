@@ -9,3 +9,4 @@ export const db = app.database();
 export const { RegExp } = db
 
 export const _ = db.command;
+export const $ = _.aggregate

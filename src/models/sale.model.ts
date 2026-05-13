@@ -1,4 +1,4 @@
-import { db, _ } from '../config/db'
+import { db, _, $ } from '../config/db'
 import { ISale } from '../types/sale.type'
 
 export const create = async (sale: ISale) => {
@@ -62,7 +62,7 @@ export const list = async (current: number, pageSize: number, search: any) => {
     }
 }
 
-export const sum = async (search: any, field: any, groupBy?: string) => {
+export const sum = async (search: any, field: any) => {
     const result = await db.collection('sale')
     .aggregate()
     .match({
@@ -70,11 +70,41 @@ export const sum = async (search: any, field: any, groupBy?: string) => {
         deleteStatus: 0,
     })
     .group({
-        _id: groupBy || '$userId',
+        _id: null,
         total: _.aggregate.sum(field),
     })
     .end()
     return result?.data?.[0]?.total || 0
+}
+
+export const groupByUser = async (search: any) => {
+    const result = await db.collection('sale')
+    .aggregate()
+    .match({
+        ...search,
+        deleteStatus: 0,
+    })
+    .group({
+        _id: '$userId',
+        totalCount: $.sum(1),
+        confirmCount: $.sum($.cond({
+            if: $.eq(['$status', 1]),
+            then: 1,
+            else: 0
+        })),
+        completeCount: $.sum($.cond({
+            if: $.eq(['$status', 2]),
+            then: 1,
+            else: 0
+        })),
+        amount: $.sum($.cond({
+            if: $.neq(['$status', 3]),
+            then: '$amount',
+            else: 0
+        }))
+    })
+    .end()
+    return result?.data
 }
 
 export  const count = async (search: any) => {

@@ -1,7 +1,7 @@
 import { ICreateSaleParams, ISaleListParams, ISaleStatisticsParams, IUpdateSaleParams } from '../types/sale.type';
-import { create, update, list, count, sum } from '../models/sale.model'
+import { create, update, list, count, sum, groupByUser } from '../models/sale.model'
 import { allList as allUserList } from '../models/user.model'
-import { RegExp, _ } from '../config/db'
+import { RegExp, _, $ } from '../config/db'
 
 export class SaleService {
     async createSale(context: any, params: ICreateSaleParams) {
@@ -66,27 +66,27 @@ export class SaleService {
     async saleStatistics(context: any, params: ISaleStatisticsParams) {
         const { startDate, endDate } = params
         const where = {
-            crateTime: _.gte(startDate).and(_.lte(endDate))
+            createTime: _.gte(startDate).and(_.lte(endDate))
         }
         const total = await count({
             ...where,
         })
         const confirm = await count({
             ...where,
-            type: 1
+            status: 1
         })
         const complete = await count({
             ...where,
-            type: 2
+            status: 2
         })
         const lose = await count({
             ...where,
-            type: 3
+            status: 3
         })
         const amount = await sum({
             ...where,
-            type: { $in: [1, 2, 3] }
-        }, null, '$amount')
+            status: { $in: [0, 1, 2] }
+        }, '$amount')
         return {
             total,
             confirm,
@@ -99,7 +99,8 @@ export class SaleService {
     async userSaleStatistics(context: any, params: ISaleStatisticsParams) {
         const { startDate, endDate } = params
         const where = {
-            crateTime: _.gte(startDate).and(_.lte(endDate))
+            createTime: _.gte(startDate).and(_.lte(endDate))
         }
+        return await groupByUser(where)
     }
 }

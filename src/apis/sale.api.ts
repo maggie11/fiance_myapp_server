@@ -87,7 +87,7 @@ export class SaleApi {
     @InjectUserInfo()
     @CheckAuth('totalStatistics')
     async userSaleStatistics(context: any, params: ISaleStatisticsParams) {
-        const result = await saleService.
+        const result = await saleService.userSaleStatistics(context, params)
         return res.success(result)
     }
 }

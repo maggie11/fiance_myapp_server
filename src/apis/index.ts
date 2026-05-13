@@ -29,6 +29,7 @@ export default {
     mySaleList: sale.mySaleList,
     saleList: sale.saleList,
     saleStatistics: sale.saleStatistics,
+    userSaleStatistics: sale.userSaleStatistics, 
 
     // 项目管理
     createProject: project.createProject,
