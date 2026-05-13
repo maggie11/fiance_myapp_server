@@ -1,7 +1,7 @@
 import cloudbase from '@cloudbase/node-sdk'
 
 export const app = cloudbase.init({
-    env: 'test-3gk6g8cl87181350'
+    env: 'fiance-d7ggu2r6o5674023d'
 });
 
 export const db = app.database();
