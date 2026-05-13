@@ -5,6 +5,7 @@ import { ProjectApi } from './project.api'
 import { IncomeApi } from './income.api'
 import { CostApi } from './cost.api'
 import { PettyCashApi } from './pettyCash.api'
+import { SaleApi } from './sale.api'
 
 const user = new UserApi()
 const role = new RoleApi()
@@ -13,10 +14,22 @@ const project = new ProjectApi()
 const income = new IncomeApi()
 const cost = new CostApi()
 const pettyCash = new PettyCashApi()
+const sale = new SaleApi()
 
 export default {
     login: user.login,
     getUserInfo: user.getUserInfo,
+
+    // 商机管理
+    createSale: sale.createSale,
+    updateSale: sale.updateSale,
+    confirmSale: sale.confirmSale,
+    completeSale: sale.completeSale,
+    loseSale: sale.loseSale,
+    mySaleList: sale.mySaleList,
+    saleList: sale.saleList,
+    saleStatistics: sale.saleStatistics,
+    userSaleStatistics: sale.userSaleStatistics, 
 
     // 项目管理
     createProject: project.createProject,

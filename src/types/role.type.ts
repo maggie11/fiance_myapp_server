@@ -4,7 +4,7 @@ export interface IRole {
     name?: string;
     // 角色权限
     permissions?: string[];
-    // 删除状态 1 已删除 2 未删除
+    // 删除状态 1 已删除 0 未删除
     deleteStatus?: 1 | 0;
     createTime?: number;
     updateTime?: number;
