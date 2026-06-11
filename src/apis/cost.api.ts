@@ -21,7 +21,7 @@ export class CostApi {
             return res.error({ code: 0, message: '项目已结束' })
         }
         if(project.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await costService.createCost(context, params)
         return res.success(result)
@@ -34,7 +34,7 @@ export class CostApi {
         const { _id } = params
         const cost = await find({ _id })
         if(cost.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await costService.updateCost(context, params)
         return res.success(result)
@@ -53,9 +53,9 @@ export class CostApi {
         const { _id } = params
         const cost = await find({ _id })
         if(cost.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
-        if(cost.type === 1 && !(cost?.attachment?.length > 0)) {
+        if(cost.type === 1 && !(cost?.attachment?.length > 0) && cost.sendCompany !== '其他单位') {
             return res.error({ code: 0, message: '未上传附件' })
         }
         const result = await costService.submitCost(context, params)

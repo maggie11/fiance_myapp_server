@@ -24,7 +24,7 @@ export class IncomeApi {
             return res.error({ code: 0, message: '项目已结束' })
         }
         if(project.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await incomeService.createIncome(context, params)
         return res.success(result)
@@ -37,7 +37,7 @@ export class IncomeApi {
         const { _id } = params
         const income = await find({ _id })
         if(income.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await incomeService.updateIncome(context, params)
         return res.success(result)
@@ -56,7 +56,7 @@ export class IncomeApi {
         const { _id } = params
         const income = await find({ _id })
         if(income.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await incomeService.submitIncome(context, params)
         return res.success(result)

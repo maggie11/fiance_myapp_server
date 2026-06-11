@@ -45,7 +45,7 @@ export class SaleApi {
         const { _id } = params
         const sale = await find({ _id })
         if(sale?.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await saleService.confirmSale(context, _id)
         return res.success(result)
@@ -58,7 +58,7 @@ export class SaleApi {
         const { _id } = params
         const sale = await find({ _id })
         if(sale?.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await saleService.completeSale(context, _id)
         return res.success(result)
@@ -71,7 +71,7 @@ export class SaleApi {
         const { _id } = params
         const sale = await find({ _id })
         if(sale?.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await saleService.loseSale(context, _id)
         return res.success(result)

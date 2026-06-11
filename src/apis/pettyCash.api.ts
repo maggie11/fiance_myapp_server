@@ -24,7 +24,7 @@ export class PettyCashApi {
             return res.error({ code: 0, message: '项目已结束' })
         }
         if(project.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const pettyCash = await pettyCashSum({ projectId, type: 1 })
         const cost = await costSum({ projectId, type: _.neq(3) })
@@ -42,7 +42,7 @@ export class PettyCashApi {
         const { _id } = params
         const pettyCash = await find({ _id })
         if(pettyCash.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await pettyCashService.updatePettyCash(context, params)
         return res.success(result)
@@ -61,7 +61,7 @@ export class PettyCashApi {
         const { _id } = params
         const income = await find({ _id })
         if(income.userId !== context.user._id) {
-            return res.error({ code: 0, message: '非法操作' })
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
         const result = await pettyCashService.submitPettyCash(context, params)
         return res.success(result)
