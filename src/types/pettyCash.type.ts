@@ -11,6 +11,8 @@ export interface IPettyCash {
     // 打款凭证
     lincense?: any[];
     projectId?: string;
+    // 附件
+    attachment?: any;
     // 申请人
     userId?: string;
     // 审核人
@@ -31,6 +33,7 @@ export interface ICreatePettyCashParams {
     type: 1 | 2;
     amount: number;
     projectId: string;
+    attachment: any;
 }
 
 export interface IUpdatePettyCashParams {
@@ -38,6 +41,7 @@ export interface IUpdatePettyCashParams {
     type: 1 | 2;
     amount: number;
     projectId: string;
+    attachment: any;
 }
 
 export interface IPettyCashListParams {
