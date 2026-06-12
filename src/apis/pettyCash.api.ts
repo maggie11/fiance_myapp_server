@@ -63,6 +63,9 @@ export class PettyCashApi {
         if(pettyCash.userId !== context.user._id) {
             return res.error({ code: 0, message: '无法操作他人创建的信息' })
         }
+        if(!pettyCash.attachment) {
+            return res.error({ code: 0, message: '请补充附件（明细）' })
+        }
         const result = await pettyCashService.submitPettyCash(context, params)
         return res.success(result)
     }
