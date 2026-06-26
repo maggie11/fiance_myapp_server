@@ -52,6 +52,8 @@ export default {
     checkIncome: income.checkIncome,
     confirmReturnIncome: income.confirmReturnIncome,
     submitIncomeTicket: income.submitIncomeTicket,
+    deleteIncome: income.deleteIncome,
+    incomeTitleList: income.incomeTitleList,
 
     // 成本管理
     createCost: cost.createCost,
@@ -60,6 +62,8 @@ export default {
     submitCost: cost.submitCost,
     checkCost: cost.checkCost,
     submitCostLincense: cost.submitCostLincense,
+    deleteCost: cost.deleteCost,
+    costCompanyList: cost.costCompanyList,
 
     // 备用金管理
     createPettyCash: pettyCash.createPettyCash,
@@ -69,6 +73,7 @@ export default {
     checkPettyCash: pettyCash.checkPettyCash,
     submitPettyCashLincenseByGet: pettyCash.submitPettyCashLincenseByGet,
     submitPettyCashLincenseByReturn: pettyCash.submitPettyCashLincenseByReturn,
+    deletePettyCash: pettyCash.deletePettyCash, 
 
     // 账号管理
     createUser: user.createUser,

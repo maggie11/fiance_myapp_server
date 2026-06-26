@@ -90,4 +90,10 @@ export class CostApi {
         const result = await costService.submitCostLincense(context, params)
         return res.success(result)
     }
+
+    @InjectUserInfo()
+    async costCompanyList(context: any) {
+        const result = await costService.costCompanyList(context)
+        return res.success(result)
+    }
 }

@@ -1,4 +1,4 @@
-import { create, update, list } from '../models/income.model'
+import { create, update, list, totalList } from '../models/income.model'
 import { ICheckIncomeParams, ICreateIncomeParams, IIncomeListParams, ISubmitIncomeTicketParams, IUpdateIncomeParams } from '../types/income.type';
 import { RegExp } from '../config/db'
 import { allList as allUserList } from '../models/user.model'
@@ -96,5 +96,9 @@ export class IncomeService {
         }, {
             ticket
         })
+    }
+
+    async incomeTitleList(context: any) {
+        return await totalList()
     }
 }

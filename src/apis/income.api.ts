@@ -107,4 +107,10 @@ export class IncomeApi {
         const result = await incomeService.submitIncomeTicket(context, params)
         return res.success(result)
     }
+
+    @InjectUserInfo()
+    async incomeTitleList(context: any) {
+        const result = await incomeService.incomeTitleList(context)
+        return res.success(result)
+    }
 }

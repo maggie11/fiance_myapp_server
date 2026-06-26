@@ -1,4 +1,4 @@
-import { create, update, list, find as findCost } from '../models/cost.model'
+import { create, update, list, find as findCost, totalList } from '../models/cost.model'
 import { RegExp, _ } from '../config/db'
 import { allList as allUserList, find } from '../models/user.model'
 import { allList as allProjectList } from '../models/project.model';
@@ -89,4 +89,8 @@ export class CostService {
             unPaid: _.inc(-1 * paid)
         })
     }
+
+    async costCompanyList(context: any) {
+            return await totalList()
+        }
 }

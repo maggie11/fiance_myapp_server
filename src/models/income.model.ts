@@ -89,3 +89,18 @@ export const sum = async (search: any, groupBy?: string) => {
     .end()
     return result?.data?.[0]?.total || 0
 }
+
+export const totalList = async () => {
+    const result = await db.collection('income')
+    .aggregate()
+    .match({
+        status: 2,
+        deleteStatus: 0
+    })
+    .group({
+        _id: '$title',
+        uniqueProducts: _.aggregate.addToSet('$taxNo')
+    })
+    .end()
+    return result
+}
