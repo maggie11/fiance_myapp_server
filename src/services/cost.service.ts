@@ -23,6 +23,17 @@ export class CostService {
         })
     }
 
+    async deleteCost(context: any, params: { _id: string }) {
+        const { _id } = params
+        return await update({
+            _id,
+            status: { $in: [0, 3] },
+            deleteStatus: 0
+        }, {
+            deleteStatus: 1
+        })
+    }
+
     async submitCost(context: any, params: { _id: string }) {
         const { _id } = params
         return await update({

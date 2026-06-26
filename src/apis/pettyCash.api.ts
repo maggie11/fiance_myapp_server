@@ -49,6 +49,19 @@ export class PettyCashApi {
     }
 
     @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async deletePettyCash (context: any, params: { _id: string }) {
+        const { _id } = params
+        const pettyCash = await find({ _id })
+        if(pettyCash.userId !== context.user._id) {
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
+        }
+        const result = await pettyCashService.deletePettyCash(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
     async pettyCashList (context: any, params: IPettyCashListParams) {
         const result = await pettyCashService.pettyCashList(context, params)
         return res.success(result)

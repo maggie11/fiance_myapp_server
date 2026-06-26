@@ -49,6 +49,19 @@ export class CostApi {
     @InjectUserInfo()
     @CheckAuth()
     @Log()
+    async deleteCost (context: any, params: { _id: string }) {
+        const { _id } = params
+        const cost = await find({ _id })
+        if(cost.userId !== context.user._id) {
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
+        }
+        const result = await costService.deleteCost(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
     async submitCost(context: any, params: { _id: string }) {
         const { _id } = params
         const cost = await find({ _id })

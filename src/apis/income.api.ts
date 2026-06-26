@@ -44,6 +44,19 @@ export class IncomeApi {
     }
 
     @InjectUserInfo()
+    @CheckAuth()
+    @Log()
+    async deleteIncome (context: any, params: { _id: string }) {
+        const { _id } = params
+        const income = await find({ _id })
+        if(income.userId !== context.user._id) {
+            return res.error({ code: 0, message: '无法操作他人创建的信息' })
+        }
+        const result = await incomeService.deleteIncome(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
     async incomeList (context: any, params: IIncomeListParams) {
         const result = await incomeService.incomeList(context, params)
         return res.success(result)

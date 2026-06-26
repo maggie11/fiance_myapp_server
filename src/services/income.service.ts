@@ -23,6 +23,17 @@ export class IncomeService {
         })
     }
 
+    async deleteIncome(context: any, params: { _id: string }) {
+        const { _id } = params
+        return await update({
+            _id,
+            status: { $in: [0, 3] },
+            deleteStatus: 0
+        }, {
+            deleteStatus: 1
+        })
+    }
+
     async submitIncome(context: any, params: { _id: string }) {
         const { _id } = params
         return await update({
