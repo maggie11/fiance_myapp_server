@@ -99,7 +99,7 @@ export const totalList = async () => {
     })
     .group({
         _id: '$title',
-        uniqueProducts: _.aggregate.addToSet('$taxNo')
+        taxNo: _.aggregate.addToSet('$taxNo')
     })
     .end()
     return result
