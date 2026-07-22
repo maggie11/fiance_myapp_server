@@ -64,6 +64,7 @@ export default {
     submitCostLincense: cost.submitCostLincense,
     deleteCost: cost.deleteCost,
     costCompanyList: cost.costCompanyList,
+    withdrawCost: cost.withdrawCost,
 
     // 备用金管理
     createPettyCash: pettyCash.createPettyCash,

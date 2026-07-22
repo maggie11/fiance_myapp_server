@@ -86,6 +86,20 @@ export class CostApi {
     @InjectUserInfo()
     @CheckAuth()
     @Log()
+    async withdrawCost(context: any, params: { _id: string }) {
+        const { _id } = params
+        const cost = await find({ _id })
+        const project = await projectService.projectDetail(context, { _id: cost.projectId })
+        if(project.status === 1) {
+            return res.error({ code: 0, message: '项目已结束' })
+        }
+        const result = await costService.withdrawCost(context, params)
+        return res.success(result)
+    }
+
+    @InjectUserInfo()
+    @CheckAuth()
+    @Log()
     async submitCostLincense(context: any, params: ISubmitCostLincenseParams) {
         const result = await costService.submitCostLincense(context, params)
         return res.success(result)

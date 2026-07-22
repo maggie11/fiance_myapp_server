@@ -42,6 +42,14 @@ export class CostService {
         }, { status: 1 })
     }
 
+    async withdrawCost(context: any, params: { _id: string }) {
+        const { _id } = params
+        return await update({
+            _id,
+            status: 2,
+        }, { status: 1 })
+    }
+
     async costList(context: any, params: ICostListParams) {
         const { current, pageSize, name, type, company, trueName, status, projectName, projectId } = params
         const search: any = {}
@@ -91,6 +99,6 @@ export class CostService {
     }
 
     async costCompanyList(context: any) {
-            return await totalList()
-        }
+        return await totalList()
+    }
 }
