@@ -4,8 +4,7 @@
 **/node_modules
 # roadhog-api-doc ignore
 /src/utils/request-temp.js
-/src/config/config.ts
-/src/config/db.ts
+/src/config
 _roadhog-api-doc
 
 # production
